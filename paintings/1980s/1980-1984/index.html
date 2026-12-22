@@ -1,11 +1,867 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>1980–1984 Paintings &amp; Works on Paper | Ron English Catalogue Raisonné</title>
-  <link rel="stylesheet" href="../../../css/styles.css" />
-  
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>1980–1984 Paintings &amp; Works on Paper | Ron English Catalogue Raisonné</title>
+<style>
+/* ---------- Global reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Universal spacing + typography ---------- */
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  background: #fafafa;
+  color: #222;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* ---------- Page width (shared layout blocks) ---------- */
+.top-nav,
+.page-header,
+.gallery-wrap,
+.detail-wrap,
+.site-footer,
+main,
+.site-header,
+.decade-context {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Navigation ---------- */
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.top-nav a {
+  text-decoration: none;
+  padding: 6px 14px;
+  border: 1px solid #ccc;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: #222;
+  background: #fff;
+  white-space: nowrap;
+}
+
+.top-nav a.is-active,
+.top-nav a.active {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+  font-weight: 600;
+}
+
+/* ---------- Detail-page header ---------- */
+.site-header {
+  text-align: center;
+}
+
+.site-header .top-nav {
+  justify-content: center;
+}
+
+/* =====================================================
+   WARHOLESQUE SERIES GRID (FIXED TO 2 COLUMNS)
+===================================================== */
+
+/* GRID: exactly 2 columns */
+.series-list {
+  max-width: 1100px;
+  margin: 0 auto 3rem auto;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+/* Each series becomes a card */
+.series-block {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Card header */
+.series-header {
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid #eef0f2;
+}
+
+.series-title {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.series-meta {
+  margin: 8px 0 0 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Image grid inside each series card */
+.variant-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+  background: #fafafa;
+
+  /* IMPORTANT: make the grid take the full card width */
+  width: 100%;
+}
+
+.variant-grid img {
+  /* IMPORTANT: force each image to fill its grid cell */
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;          /* kills inline spacing issues */
+  border-radius: 10px;
+  background: #f3f4f6;
+}
+
+/* ---------- Intro text ---------- */
+.intro-text {
+  max-width: 1100px;
+  margin: 2rem auto 2.25rem auto;
+  padding: 0 1rem;
+  line-height: 1.6;
+}
+
+.intro-text h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Header links ---------- */
+.page-links {
+  margin-top: 10px;
+}
+
+.text-link {
+  display: inline-block;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.text-link:hover {
+  border-bottom-color: currentColor;
+}
+
+/* ---------- Gallery ---------- */
+.gallery-wrap {
+  margin-bottom: 56px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gallery-item {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(0,0,0,.12);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  display: block;
+  background: #f3f4f6;
+  margin: 0;
+  border-radius: 0;
+  padding: 10px;
+}
+
+.gallery-item .work-title,
+.gallery-item .work-year {
+  display: block;
+  width: 100%;
+  padding-left: 16px;
+  padding-right: 16px;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.gallery-item .work-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 14px 0 6px 0;
+}
+
+.gallery-item .work-year {
+  font-size: 0.88rem;
+  color: #555;
+  margin: 0 0 18px 0;
+}
+/* ---------- Year cards ---------- */
+.year-card-body {
+  text-align: center;
+}
+
+.year-card-title {
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.year-card-desc {
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin: 6px auto 0;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.year-card-cta {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,0.16);
+  opacity: 0.9;
+}
+@media (max-width: 980px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* ---------- Detail pages ---------- */
+.work-layout {
+  max-width: 800px;
+  margin: 2.5rem auto 3.5rem auto;
+  text-align: center;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.work-hero {
+  width: auto;
+  max-width: 800px;
+  height: auto;
+  display: block;
+  margin: 0 auto 2.5rem auto;
+}
+
+/* ---------- Metadata ---------- */
+.work-meta {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2.5rem 0;
+}
+
+.work-meta li {
+  margin-bottom: 0.45rem;
+}
+
+/* ---------- Reference material ---------- */
+.ref-figure {
+  margin-top: 1.75rem;
+}
+
+.ref-image,
+.ref-figure img {
+  max-width: 340px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 0.6rem auto;
+}
+
+.ref-figure figcaption {
+  font-size: 0.9rem;
+  color: #555;
+  max-width: 440px;
+  margin: 0.6rem auto 0 auto;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 56px;
+  padding-top: 28px;
+  padding-bottom: 28px;
+  border-top: 1px solid #ddd;
+  color: #555;
+  font-size: 0.9rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 32px;
+}
+
+.site-footer > div {
+  max-width: 65ch;
+}
+
+/* ---------- Responsive ---------- */
+
+/* Stack series cards on mobile */
+@media (max-width: 720px) {
+  .series-list {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .variant-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .site-footer {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================
+   LIGHTBOX (for clicking thumbnails to enlarge)
+===================================================== */
+
+.variant-link {
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.variant-link:focus {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+/* Overlay */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.86);
+  z-index: 9999;
+}
+
+.lightbox.is-open {
+  display: flex;
+}
+
+.lightbox-card {
+  max-width: min(1100px, 96vw);
+  max-height: 92vh;
+  width: 100%;
+  position: relative;
+}
+
+.lightbox-img {
+  width: 100%;
+  max-height: 92vh;
+  object-fit: contain;
+  display: block;
+  border-radius: 12px;
+  background: #111;
+}
+
+.lightbox-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.lightbox-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.lightbox-actions a,
+.lightbox-actions button {
+  appearance: none;
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.lightbox-actions a:hover,
+.lightbox-actions button:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.lightbox-close {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+}
+/* DECADE OVERVIEW CENTERING START */
+body.decade-overview-page .page-header,
+body.decade-overview-page main {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+body.decade-overview-page .top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center !important;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  max-width: 1100px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center;
+}
+
+body.decade-overview-page .page-title {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body.decade-overview-page .page-header p,
+body.decade-overview-page main > p,
+body.decade-overview-page .intro,
+body.decade-overview-page .intro-text,
+body.decade-overview-page .page-intro,
+body.decade-overview-page .dek,
+body.decade-overview-page .lede {
+  max-width: 920px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+}
+
+body.decade-overview-page .year-grid,
+body.decade-overview-page .works-grid,
+body.decade-overview-page .catalogue-grid,
+body.decade-overview-page .card-grid {
+  text-align: left;
+}
+/* DECADE OVERVIEW CENTERING END */
+/* YEAR OVERVIEW CENTERING START */
+body.year-overview-page .page-header {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+body.year-overview-page .top-nav,
+body.year-overview-page .year-return-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center !important;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  max-width: 1100px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center;
+}
+
+body.year-overview-page .year-return-nav {
+  margin-top: 0.7rem;
+  margin-bottom: 1.35rem;
+}
+
+body.year-overview-page .page-title,
+body.year-overview-page .page-header p,
+body.year-overview-page main > p,
+body.year-overview-page .intro,
+body.year-overview-page .intro-text,
+body.year-overview-page .page-intro,
+body.year-overview-page .dek,
+body.year-overview-page .lede {
+  max-width: 920px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+}
+
+body.year-overview-page .gallery-grid,
+body.year-overview-page .works-grid,
+body.year-overview-page .catalogue-grid,
+body.year-overview-page .card-grid {
+  text-align: left;
+}
+/* YEAR OVERVIEW CENTERING END */
+/* YEAR RETURN PILL STYLE START */
+body.year-overview-page .year-return-nav .year-return-pill,
+body.year-overview-page .year-return-nav .nav-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 28px;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #111111;
+  font-size: 0.82rem;
+  line-height: 1;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+body.year-overview-page .year-return-nav .year-return-pill:hover,
+body.year-overview-page .year-return-nav .nav-pill:hover {
+  background: #111111;
+  color: #ffffff;
+  text-decoration: none !important;
+}
+/* YEAR RETURN PILL STYLE END */
+
+/* START GENERATED LITERATURE SOURCE IMAGE CSS */
+.literature-source-images {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0.9rem auto 0;
+  box-sizing: border-box;
+}
+
+.literature-source-link {
+  display: inline-block;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.literature-source-link img {
+  display: block;
+  width: min(100%, 150px);
+  max-height: 205px;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid #d8dee8;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.literature-source-link:hover img,
+.literature-source-link:focus-visible img {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 24px rgba(0, 0, 0, 0.13);
+}
+/* END GENERATED LITERATURE SOURCE IMAGE CSS */
+/* START GENERATED HORRIBLE WASTE CENTERING CSS */
+.literature-source-images.horrible-waste-source-image {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+}
+
+.literature-source-images.horrible-waste-source-image > .horrible-waste-source-link {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.literature-source-images.horrible-waste-source-image > .horrible-waste-source-link img {
+  display: block !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+/* END GENERATED HORRIBLE WASTE CENTERING CSS */
+
+/* START GLOBAL SUPPORTING MEDIA SIZE STANDARD */
+/*
+  Global catalogue supporting-media size standard.
+
+  The visual size is based on the preferred Seven Seas Literature scans:
+  - maximum image height: 260px
+  - maximum image width: 360px
+  - preserve aspect ratio
+  - multiple images remain in one flex row when space permits
+
+  Applies to:
+  - Exhibition/showcard images
+  - Literature images, including book/catalogue covers and article scans
+
+  This changes sizing/layout only. Existing borders, shadows, and other
+  visual treatments remain controlled by their existing rules.
+*/
+html body .work-layout .exhibition-showcards,
+html body .work-layout .literature-source-images {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  gap: 0.85rem !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+
+html body .work-layout .exhibition-showcards > a,
+html body .work-layout .exhibition-showcards > a.exhibition-showcard-link,
+html body .work-layout .literature-source-images > a,
+html body .work-layout .literature-source-images > a.literature-source-link {
+  display: inline-flex !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  width: auto !important;
+  max-width: 360px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+html body .work-layout .exhibition-showcards > a > img,
+html body .work-layout .exhibition-showcards .exhibition-showcard-link img,
+html body .work-layout .literature-source-images > a > img,
+html body .work-layout .literature-source-images .literature-source-link img {
+  display: block !important;
+  width: auto !important;
+  max-width: min(100%, 360px) !important;
+  max-height: 260px !important;
+  height: auto !important;
+  object-fit: contain !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+/* END GLOBAL SUPPORTING MEDIA SIZE STANDARD */
+
+/* START GLOBAL CENTERED WORK SEQUENCE PILL STANDARD */
+/*
+  Catalogue-wide previous/next navigation standard:
+  - centered on the page
+  - true pill styling at both top and bottom
+  - works whether individual pages use a sequence-nav-inner wrapper or not
+*/
+.work-sequence-nav {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  max-width: 1100px !important;
+  margin: 1.05rem auto !important;
+  padding: 0 1rem !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
+
+.work-sequence-nav .sequence-nav-inner {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  max-width: 960px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+.work-sequence-nav a,
+.work-sequence-nav .sequence-pill,
+.work-sequence-nav .sequence-disabled {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  max-width: 100% !important;
+  min-height: 28px !important;
+  margin: 0 !important;
+  padding: 6px 14px !important;
+  border: 1px solid #ccc !important;
+  border-radius: 999px !important;
+  background: #fff !important;
+  color: #222 !important;
+  font-size: 0.95rem !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+}
+
+.work-sequence-nav a:hover,
+.work-sequence-nav a:focus-visible {
+  background: #111 !important;
+  color: #fff !important;
+  border-color: #111 !important;
+  text-decoration: none !important;
+}
+
+.work-sequence-nav .sequence-disabled {
+  opacity: 0.42 !important;
+  cursor: default !important;
+}
+
+@media (max-width: 640px) {
+  .work-sequence-nav,
+  .work-sequence-nav .sequence-nav-inner {
+    justify-content: center !important;
+  }
+
+  .work-sequence-nav a,
+  .work-sequence-nav .sequence-pill,
+  .work-sequence-nav .sequence-disabled {
+    width: auto !important;
+    white-space: normal !important;
+  }
+}
+/* END GLOBAL CENTERED WORK SEQUENCE PILL STANDARD */
+
+/* START GENERATED CLICKABLE WORK HERO CSS */
+.work-hero-link {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto 2.5rem;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.work-hero-link .work-hero {
+  display: block;
+  margin: 0 auto !important;
+}
+
+.work-hero-gallery {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1rem !important;
+  align-items: start !important;
+  width: 100% !important;
+  max-width: 1040px !important;
+  margin: 0 auto 1.5rem !important;
+}
+
+.work-hero-gallery .work-hero-link {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+.work-hero-gallery .work-hero {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 700px) {
+  .work-hero-gallery {
+    grid-template-columns: 1fr !important;
+  }
+}
+/* END GENERATED CLICKABLE WORK HERO CSS */
+
+/* RON PAINTINGS NOTES CARD STANDARD V1 */
+.notes-card{
+  max-width:800px;
+  margin:0 auto 2.5rem auto;
+  padding:22px;
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:18px;
+  box-shadow:0 8px 26px rgba(0,0,0,.06);
+  text-align:center;
+}
+.notes-card h2{
+  margin:0 0 16px 0;
+  text-align:center;
+}
+.notes-card p{
+  max-width:65ch;
+  margin:.55rem auto;
+  line-height:1.65;
+  text-align:center;
+}
+
+/* RON-1980S-PUBLICATION-FOOTER-V1 */
+.site-footer.ron-published-footer-center {
+  display: block;
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+</style>
 <style id="catalogue-footer-center-standard">footer, .site-footer { text-align:center !important; }</style>
 <style id="catalogue-index-last-row-center">
   .gallery-grid,
@@ -75,11 +931,10 @@
   }
 </style>
 <!-- YEAR-SEQUENCE-NAV-CSS-END -->
-
 <style>
 .ron-published-footer-center { text-align: center; }
 </style>
-<link rel="icon" type="image/png" href="https://ronenglish-archive.github.io/ron-english-catalogue-raisonne/favicon.png">
+<link href="https://ronenglish-archive.github.io/ron-english-catalogue-raisonne/favicon.png" rel="icon" type="image/png"/>
 <style id="ron-paintings-year-index-compact-cards-v2-v2">
 /* Owner-requested compact sizing, confined to annual painting index cards. */
 body .gallery-grid {
@@ -138,66 +993,58 @@ body .gallery-grid > .gallery-item .work-year {
 }
 </style>
 </head>
-
 <body class="year-overview-page">
-  <nav class="top-nav" aria-label="Site navigation">
-    <a class="nav-home nav-pill" href="https://ronenglish-archive.github.io/ron-english-catalogue-raisonne/">Catalogue home</a>
-
-    <div class="nav-pills">
-      <a class="nav-pill" href="https://ronenglish-archive.github.io/ron-english-paintings-1970s/paintings/1970s.html">1960s&ndash;1970s</a>
-      <a class="nav-pill is-active" href="https://ronenglish-archive.github.io/ron-english-paintings-1980s/paintings/1980s.html">1980s</a>
-      <a class="nav-pill" href="https://ronenglish-archive.github.io/ron-english-paintings-1990s/paintings/1990s.html">1990s</a>
-      <a class="nav-pill" href="https://ronenglish-archive.github.io/ron-english-paintings-2000s/paintings/2000s.html">2000s</a>
-      <a class="nav-pill" href="https://ronenglish-archive.github.io/ron-english-paintings-2010s/paintings/2010s.html">2010s</a>
-      <a class="nav-pill" href="https://ronenglish-archive.github.io/ron-english-paintings-2020s/paintings/2020s.html">2020s</a>
-    </div>
-    <a class="nav-pill" href="https://ronenglish-archive.github.io/ron-english-catalogue-raisonne/search/">Search Catalogue</a>
+<nav aria-label="Site navigation" class="top-nav">
+<a class="nav-home nav-pill" href="https://ronenglish-archive.github.io/ron-english-catalogue-raisonne/">Catalogue home</a>
+<div class="nav-pills">
+<a class="nav-pill" href="https://ronenglish-archive.github.io/ron-english-paintings-1970s/paintings/1970s.html">1960s–1970s</a>
+<a class="nav-pill is-active" href="https://ronenglish-archive.github.io/ron-english-paintings-1980s/paintings/1980s.html">1980s</a>
+<a class="nav-pill" href="https://ronenglish-archive.github.io/ron-english-paintings-1990s/paintings/1990s.html">1990s</a>
+<a class="nav-pill" href="https://ronenglish-archive.github.io/ron-english-paintings-2000s/paintings/2000s.html">2000s</a>
+<a class="nav-pill" href="https://ronenglish-archive.github.io/ron-english-paintings-2010s/paintings/2010s.html">2010s</a>
+<a class="nav-pill" href="https://ronenglish-archive.github.io/ron-english-paintings-2020s/paintings/2020s.html">2020s</a>
+</div>
+<a class="nav-pill" href="https://ronenglish-archive.github.io/ron-english-catalogue-raisonne/search/">Search Catalogue</a>
 </nav>
-
-  <nav class="year-return-nav" aria-label="Period overview navigation">
-    <a class="nav-pill year-return-pill" href="https://ronenglish-archive.github.io/ron-english-paintings-1980s/paintings/1980s.html">← Back to 1980s overview</a>
-  </nav>
-
-  <header class="page-header">
-    <h1 class="page-title">1980–1984</h1>
-    <p class="page-subtitle">Paintings &amp; Works on Paper</p>
-  </header>
-
-  <section class="intro-text" aria-label="1980 to 1984 overview">
-    <p>
+<nav aria-label="Period overview navigation" class="year-return-nav">
+<a class="nav-pill year-return-pill" href="https://ronenglish-archive.github.io/ron-english-paintings-1980s/paintings/1980s.html">← Back to 1980s overview</a>
+</nav>
+<header class="page-header">
+<h1 class="page-title">1980–1984</h1>
+<p class="page-subtitle">Paintings &amp; Works on Paper</p>
+</header>
+<section aria-label="1980 to 1984 overview" class="intro-text">
+<p>
       This section documents paintings and works on paper currently attributed to 1980–1984. Exact years are given on individual records only when supported by available documentation.
     </p>
-  </section>
-
-  <main class="gallery-wrap">
-    <section class="gallery-grid" aria-label="1980 to 1984 works">
-
-      <a class="gallery-item" href="../../../detail/paintings/1980s/1984/Circus-Drawing.html">
-        <img src="../../../images/Paintings/1980s/1984/Circus-Drawing.jpg" alt="Circus Drawing" loading="lazy" />
-        <p class="work-title">Circus Drawing</p>
-      </a>
-
-      <a class="gallery-item" href="../../../detail/paintings/1980s/1980-1984/Mindy-1.html">
-        <img src="../../../images/Paintings/1980s/1980-1984/Mindy-1.jpg" alt="Mindy 1" loading="lazy" />
-        <p class="work-title">Mindy 1</p>
-      </a>
-
-      <a class="gallery-item" href="../../../detail/paintings/1980s/1980-1984/Mindy-2.html">
-        <img src="../../../images/Paintings/1980s/1980-1984/Mindy-2.jpg" alt="Mindy 2" loading="lazy" />
-        <p class="work-title">Mindy 2</p>
-      </a>
-
-    </section>
-  
+</section>
+<main class="gallery-wrap">
+<section aria-label="1980 to 1984 works" class="gallery-grid">
+<a class="gallery-item" href="../../../detail/paintings/1980s/1984/Circus-Drawing.html">
+<img alt="Circus Drawing" loading="lazy" src="https://ronenglish-archive.github.io/ron-english-paintings-1980s/images/Paintings/1980s/1984/Circus-Drawing.jpg"/>
+<p class="work-title">Circus Drawing</p>
+</a>
+<a class="gallery-item" href="https://ronenglish-archive.github.io/ron-english-paintings-1980s/detail/paintings/1980s/1984/re-018335.html">
+<img alt="Good Spirits" loading="lazy" src="https://ronenglish-archive.github.io/ron-english-sketches-and-drawings-8/RE-018335.jpg"/>
+<p class="work-title">Good Spirits</p>
+</a>
+<a class="gallery-item" href="../../../detail/paintings/1980s/1980-1984/Mindy-1.html">
+<img alt="Mindy 1" loading="lazy" src="https://ronenglish-archive.github.io/ron-english-paintings-1980s/images/Paintings/1980s/1980-1984/Mindy-1.jpg"/>
+<p class="work-title">Mindy 1</p>
+</a>
+<a class="gallery-item" href="../../../detail/paintings/1980s/1980-1984/Mindy-2.html">
+<img alt="Mindy 2" loading="lazy" src="https://ronenglish-archive.github.io/ron-english-paintings-1980s/images/Paintings/1980s/1980-1984/Mindy-2.jpg"/>
+<p class="work-title">Mindy 2</p>
+</a>
+</section>
 <!-- YEAR-SEQUENCE-NAV-START -->
-<nav class="year-sequence-nav" aria-label="Year sequence navigation">
-  <div class="year-sequence-nav-inner">
-        <a class="nav-pill year-sequence-pill next-year" href="https://ronenglish-archive.github.io/ron-english-paintings-1980s/paintings/1980s/1985/index.html">Next: 1985 &rarr;</a>
-  </div>
+<nav aria-label="Year sequence navigation" class="year-sequence-nav">
+<div class="year-sequence-nav-inner">
+<a class="nav-pill year-sequence-pill next-year" href="https://ronenglish-archive.github.io/ron-english-paintings-1980s/paintings/1980s/1985/index.html">Next: 1985 →</a>
+</div>
 </nav>
 <!-- YEAR-SEQUENCE-NAV-END -->
 </main>
-
-  <footer class="site-footer ron-published-footer-center">Published via GitHub Pages<br>for long-term public access.</footer>
+<footer class="site-footer ron-published-footer-center">Published via GitHub Pages<br/>for long-term public access.</footer>
 </body>
 </html>
